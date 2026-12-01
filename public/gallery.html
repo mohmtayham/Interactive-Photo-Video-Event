@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحتك الخاصة — Event Gallery</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="container" style="max-width:920px;">
+    <div id="gallery-loading" class="card" style="text-align:center; padding:48px;">
+      جاري تحميل ملفاتك...
+    </div>
+
+    <div id="gallery-error" class="card hidden" style="text-align:center; padding:48px;">
+      <h2>لم يتم العثور على الصفحة</h2>
+      <p class="muted">تأكد من صحة الرابط أو الرقم التعريفي الخاص بك.</p>
+    </div>
+
+    <div id="gallery-content" class="hidden">
+      <div style="text-align:center; margin-bottom:28px;">
+        <span id="g-event-name" class="badge badge-primary">Event Experience</span>
+        <h1 style="margin:12px 0 6px; font-size:30px;">أهلاً <span id="g-visitor-name"></span> ✨</h1>
+        <p class="muted" style="margin:0;">
+          رقمك التعريفي: <strong id="g-unique-id" dir="ltr"></strong> — يمكنك استعراض وتحميل صورك وفيديوهاتك بجودتها الكاملة.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Branded Photo Card -->
+        <div class="card">
+          <h3 style="margin-top:0;">📸 صورتك الفوتوغرافية</h3>
+          <div id="g-photo-box" class="media-stage">
+            <img id="g-photo-img" src="" alt="Event Photo" class="hidden" />
+            <div id="g-photo-empty" class="muted" style="padding:36px; text-align:center;">
+              لم يتم التقاط الصورة في المحطة 1 بعد
+            </div>
+          </div>
+          <div class="flex-row mt-2">
+            <a id="g-photo-download" href="#" download class="btn btn-primary btn-block hidden">⬇️ تحميل الصورة (HD)</a>
+          </div>
+        </div>
+
+        <!-- 10-Second Video Card -->
+        <div class="card">
+          <h3 style="margin-top:0;">🎬 فيديو الـ 10 ثواني</h3>
+          <div id="g-video-box" class="media-stage">
+            <video id="g-video-el" controls playsinline class="hidden"></video>
+            <div id="g-video-empty" class="muted" style="padding:36px; text-align:center;">
+              لم يتم تصوير الفيديو في المحطة 2 بعد
+            </div>
+          </div>
+          <div class="flex-row mt-2">
+            <a id="g-video-download" href="#" download class="btn btn-primary btn-block hidden">⬇️ تحميل الفيديو</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:26px;">
+        <button id="g-share-btn" class="btn btn-secondary">🔗 مشاركة رابط صفحتي</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/gallery.js"></script>
+</body>
+</html>

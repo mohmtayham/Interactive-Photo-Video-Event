@@ -1,0 +1,28 @@
+# Local environment settings
+.env
+.env.*
+!.env.example
+
+# Dependencies, generated output, and caches
+node_modules/
+dist/
+coverage/
+.cache/
+__pycache__/
+*.py[cod]
+*.log
+/*.zip
+
+# Runtime database and email previews
+data/*.db
+data/*.db-*
+data/outbox/*
+!data/outbox/.gitkeep
+
+# Uploaded event media
+uploads/photos/*
+!uploads/photos/.gitkeep
+uploads/videos/*
+!uploads/videos/.gitkeep
+uploads/hotfolder/*
+!uploads/hotfolder/.gitkeep

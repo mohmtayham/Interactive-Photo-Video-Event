@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم — Event Activation Admin</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand"><span class="brand-dot"></span> لوحة التحكم والإدارة</a>
+    <nav class="nav-links">
+      <a href="/entrance-qr" class="nav-link">QR الدخول</a>
+      <a href="/register" class="nav-link">تسجيل الزوار</a>
+      <a href="/station1" class="nav-link">المحطة 1</a>
+      <a href="/station2" class="nav-link">المحطة 2</a>
+      <a href="/admin" class="nav-link active">لوحة التحكم</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- KPI Row -->
+    <div class="grid-4">
+      <div class="kpi-card">
+        <div class="kpi-label">إجمالي الزوار المسجلين</div>
+        <div id="kpi-total" class="kpi-value">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">صور المحطة 1</div>
+        <div id="kpi-photos" class="kpi-value" style="color:#818cf8;">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">فيديوهات المحطة 2</div>
+        <div id="kpi-videos" class="kpi-value" style="color:#f472b6;">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">إيميلات مُرسلة</div>
+        <div id="kpi-emails" class="kpi-value" style="color:#34d399;">0</div>
+      </div>
+    </div>
+
+    <!-- Visitors Directory -->
+    <div class="card mt-3">
+      <div class="flex-row" style="justify-content:space-between; margin-bottom:16px;">
+        <h2 style="margin:0;">سجل الزوار والملفات المرتبطة</h2>
+        <div class="flex-row">
+          <input id="admin-search" class="form-control" style="width:240px; padding:8px 12px;" placeholder="بحث بالاسم أو الرقم أو الإيميل..." />
+          <button id="send-all-btn" class="btn btn-primary btn-sm">✉️ إرسال الإيميل لكل الجاهزين</button>
+          <a href="/api/admin/export-csv" class="btn btn-secondary btn-sm">📊 تصدير CSV</a>
+          <button id="refresh-btn" class="btn btn-secondary btn-sm">🔄 تحديث</button>
+        </div>
+      </div>
+
+      <div id="smtp-banner" class="muted" style="font-size:13px; margin-bottom:14px;"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Unique ID</th>
+              <th>الاسم</th>
+              <th>الإيميل / الهاتف</th>
+              <th>المحطة 1 (صورة)</th>
+              <th>المحطة 2 (فيديو)</th>
+              <th>حالة الإيميل</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="visitors-tbody">
+            <tr><td colspan="7" class="muted" style="text-align:center;">جاري التحميل...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Event Branding & Automation Settings -->
+    <div class="card mt-3">
+      <h2 style="margin-top:0;">إعدادات الفعالية والهوية والإرسال التلقائي</h2>
+      <form id="settings-form" class="grid-2">
+        <div class="form-group">
+          <label class="form-label" for="set-event-name">اسم الفعالية (يظهر على إطار الصورة والإيميل)</label>
+          <input id="set-event-name" class="form-control" type="text" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="set-event-subtitle">الوصف الفرعي / التاريخ</label>
+          <input id="set-event-subtitle" class="form-control" type="text" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="set-base-url">الرابط الأساسي للنظام (Base URL لرموز QR والإيميل)</label>
+          <input id="set-base-url" class="form-control" type="url" dir="ltr" placeholder="http://192.168.1.50:3000" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="set-email-mode">توقيت الإرسال التلقائي للإيميل</label>
+          <select id="set-email-mode" class="form-control">
+            <option value="both">تلقائي عند اكتمال الصورة + الفيديو معاً (مُوصى به)</option>
+            <option value="any">تلقائي فور رفع أي ملف (صورة أو فيديو)</option>
+            <option value="manual">يدوي (إرسال دفعة واحدة نهاية اليوم)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="set-primary">اللون الأساسي لإطار الصورة (Primary)</label>
+          <input id="set-primary" class="form-control" type="color" style="height:46px; padding:4px;" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="set-accent">اللون الثانوي (Accent)</label>
+          <input id="set-accent" class="form-control" type="color" style="height:46px; padding:4px;" />
+        </div>
+
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label class="form-label" for="set-email-subject">عنوان رسالة الإيميل</label>
+          <input id="set-email-subject" class="form-control" type="text" />
+        </div>
+
+        <div style="grid-column: 1 / -1;">
+          <button type="submit" class="btn btn-primary">💾 حفظ الإعدادات</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

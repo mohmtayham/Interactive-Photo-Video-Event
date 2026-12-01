@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المحطة 1: التصوير والطباعة — Station 1</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand"><span class="brand-dot"></span> المحطة 1: التصوير والطباعة</a>
+    <nav class="nav-links">
+      <a href="/entrance-qr" class="nav-link">QR الدخول</a>
+      <a href="/register" class="nav-link">تسجيل الزوار</a>
+      <a href="/station1" class="nav-link active">المحطة 1: التصوير</a>
+      <a href="/station2" class="nav-link">المحطة 2: الفيديو</a>
+      <a href="/admin" class="nav-link">لوحة التحكم</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="grid-2">
+      <!-- Left Column: Visitor Lookup & Photo Source -->
+      <div class="card">
+        <h2 style="margin-top:0;">1. تعريف الزائر</h2>
+        <div class="flex-row">
+          <input id="lookup-input" class="form-control" style="flex:1;" placeholder="أدخل الرقم الفريد (مثل EV-12345 أو 12345)" dir="ltr" />
+          <button id="lookup-btn" class="btn btn-primary">بحث</button>
+          <button id="scan-qr-btn" class="btn btn-secondary">📷 مسح QR</button>
+        </div>
+        <div id="qr-reader-s1" class="hidden mt-2" style="max-width:340px; margin-inline:auto;"></div>
+
+        <div id="visitor-banner" class="hidden mt-2" style="background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); border-radius:12px; padding:14px;">
+          <div class="flex-row" style="justify-content:space-between;">
+            <div>
+              <strong id="v-name" style="font-size:18px;"></strong>
+              <div id="v-meta" class="muted" style="font-size:13px;"></div>
+            </div>
+            <span id="v-code" class="badge badge-primary" style="font-size:14px; direction:ltr;"></span>
+          </div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+
+        <h2 style="margin-top:0;">2. مصدر الصورة</h2>
+        <div class="flex-row">
+          <button id="start-cam-btn" class="btn btn-secondary">🎥 تشغيل الكاميرا</button>
+          <button id="capture-btn" class="btn btn-primary" disabled>📸 التقاط (عدّاد 3 ثواني)</button>
+          <label class="btn btn-secondary" style="cursor:pointer;">
+            📁 رفع صورة من الجهاز
+            <input id="photo-file-input" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+
+        <!-- Optional DSLR Hot-Folder Bar -->
+        <div id="hotfolder-bar" class="mt-2" style="background:var(--surface-2); border-radius:10px; padding:10px 14px; font-size:13px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <span id="hotfolder-status" class="muted">مجلد كاميرا DSLR: بانتظار صورة جديدة...</span>
+          <button id="use-hotfolder-btn" class="btn btn-secondary btn-sm hidden">استخدام آخر صورة DSLR</button>
+        </div>
+
+        <div class="media-stage mt-2" id="camera-stage">
+          <video id="webcam-video" autoplay playsinline muted class="hidden"></video>
+          <div id="cam-placeholder" class="muted" style="padding:40px; text-align:center;">
+            شغّل الكاميرا أو ارفع صورة من مجلد الكاميرا لدمج الإطار والاسم تلقائياً
+          </div>
+          <div id="s1-countdown" class="countdown-overlay hidden">3</div>
+        </div>
+      </div>
+
+      <!-- Right Column: Branded Overlay Preview, Save & Print -->
+      <div class="card">
+        <div class="flex-row" style="justify-content:space-between; margin-bottom:12px;">
+          <h2 style="margin:0;">3. المعاينة مع الإطار والاسم</h2>
+          <select id="ratio-select" class="form-control" style="width:auto; padding:6px 10px; font-size:13px;">
+            <option value="portrait">عمودي للطباعة (4:6 Portrait)</option>
+            <option value="landscape">أفقي للطباعة (6:4 Landscape)</option>
+          </select>
+        </div>
+
+        <div class="media-stage">
+          <canvas id="overlay-canvas" width="1200" height="1800"></canvas>
+        </div>
+
+        <div class="flex-row mt-2">
+          <button id="save-photo-btn" class="btn btn-success" style="flex:1;" disabled>💾 حفظ وربط الصورة بالزائر</button>
+          <button id="print-photo-btn" class="btn btn-primary" disabled>🖨️ طباعة فورية</button>
+        </div>
+        <div id="s1-result-msg" class="muted mt-1" style="font-size:13px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dedicated Full-Bleed Print Container -->
+  <div id="print-photo-area">
+    <img id="print-photo-img" src="" alt="Printable Photo" />
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/station1.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR الدخول — Event Activation Studio</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="print-poster">
+  <header class="topbar">
+    <a href="/" class="brand"><span class="brand-dot"></span> Event Activation Studio</a>
+    <nav class="nav-links">
+      <a href="/entrance-qr" class="nav-link active">QR الدخول</a>
+      <a href="/register" class="nav-link">تسجيل الزوار</a>
+      <a href="/station1" class="nav-link">المحطة 1</a>
+      <a href="/station2" class="nav-link">المحطة 2</a>
+      <a href="/admin" class="nav-link">لوحة التحكم</a>
+    </nav>
+  </header>
+
+  <main class="container-sm" style="max-width:600px;">
+    <div class="card poster-printable" style="text-align:center; padding:40px 28px;">
+      <span class="badge badge-primary">مرحباً بك في الفعالية</span>
+      <h1 id="poster-title" style="font-size:32px; margin:14px 0 6px;">Event Activation</h1>
+      <p id="poster-subtitle" class="muted" style="margin:0 0 22px; font-size:16px;"></p>
+
+      <div class="qr-frame" style="padding:20px;">
+        <img id="entrance-qr-img" src="" alt="Entrance QR Code" style="max-width:300px;" />
+      </div>
+
+      <h2 style="margin:20px 0 8px; font-size:22px;">امسح الكود لتسجيل حضورك</h2>
+      <p class="muted" style="margin:0 0 18px; font-size:15px;">
+        سجّل مرة واحدة واحصل على بطاقتك الرقمية لتصوير صورتك المطبوعة وفيديو الـ 10 ثواني واستلامهما على إيميلك تلقائياً.
+      </p>
+      <div id="poster-url" style="font-size:13px; color:#818cf8; direction:ltr; word-break:break-all;"></div>
+    </div>
+
+    <div class="flex-row mt-2" style="justify-content:center;">
+      <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة بوستر الدخول</button>
+      <a href="/register" class="btn btn-secondary">فتح صفحة التسجيل مباشرة</a>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    apiFetch('/api/entrance-qr').then((data) => {
+      document.getElementById('poster-title').textContent = data.event_name;
+      document.getElementById('poster-subtitle').textContent = data.event_subtitle || '';
+      document.getElementById('entrance-qr-img').src = data.qr_data_url;
+      document.getElementById('poster-url').textContent = data.register_url;
+    }).catch((err) => showToast(err.message, true));
+  </script>
+</body>
+</html>

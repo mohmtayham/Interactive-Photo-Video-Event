@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المحطة 2: فيديو 10 ثواني — Station 2</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand"><span class="brand-dot"></span> المحطة 2: فيديو 10 ثواني</a>
+    <nav class="nav-links">
+      <a href="/entrance-qr" class="nav-link">QR الدخول</a>
+      <a href="/register" class="nav-link">تسجيل الزوار</a>
+      <a href="/station1" class="nav-link">المحطة 1: التصوير</a>
+      <a href="/station2" class="nav-link active">المحطة 2: الفيديو</a>
+      <a href="/admin" class="nav-link">لوحة التحكم</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="grid-2">
+      <!-- Left Column: Visitor Lookup & 10s Video Recorder -->
+      <div class="card">
+        <h2 style="margin-top:0;">1. تعريف الزائر</h2>
+        <div class="flex-row">
+          <input id="s2-lookup-input" class="form-control" style="flex:1;" placeholder="أدخل الرقم الفريد (مثل EV-12345 أو 12345)" dir="ltr" />
+          <button id="s2-lookup-btn" class="btn btn-primary">بحث</button>
+          <button id="s2-scan-qr-btn" class="btn btn-secondary">📷 مسح QR</button>
+        </div>
+        <div id="qr-reader-s2" class="hidden mt-2" style="max-width:340px; margin-inline:auto;"></div>
+
+        <div id="s2-visitor-banner" class="hidden mt-2" style="background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); border-radius:12px; padding:14px;">
+          <div class="flex-row" style="justify-content:space-between;">
+            <div>
+              <strong id="s2-v-name" style="font-size:18px;"></strong>
+              <div id="s2-v-meta" class="muted" style="font-size:13px;"></div>
+            </div>
+            <span id="s2-v-code" class="badge badge-primary" style="font-size:14px; direction:ltr;"></span>
+          </div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
+
+        <h2 style="margin-top:0;">2. تصوير فيديو (10 ثواني) أو رفع ملف</h2>
+        <div class="flex-row">
+          <button id="s2-start-cam-btn" class="btn btn-secondary">🎥 تشغيل الكاميرا</button>
+          <button id="s2-record-btn" class="btn btn-danger" disabled>🔴 ابدأ تسجيل 10 ثواني</button>
+          <label class="btn btn-secondary" style="cursor:pointer;">
+            📁 رفع فيديو من الجهاز
+            <input id="s2-file-input" type="file" accept="video/*" class="hidden" />
+          </label>
+        </div>
+
+        <div class="media-stage mt-2">
+          <video id="s2-live-video" autoplay playsinline muted class="hidden"></video>
+          <div id="s2-cam-placeholder" class="muted" style="padding:40px; text-align:center;">
+            شغّل الكاميرا لتسجيل فيديو 10 ثواني تلقائياً أو ارفع فيديو جاهز من 360 Booth / كاميرا
+          </div>
+          <div id="s2-countdown" class="countdown-overlay hidden">3</div>
+        </div>
+
+        <div id="s2-timer-wrap" class="hidden mt-2">
+          <div class="flex-row" style="justify-content:space-between; font-size:14px; font-weight:700;">
+            <span style="color:#f87171;">● جاري التسجيل...</span>
+            <span id="s2-timer-text" dir="ltr">0.0s / 10.0s</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div id="s2-progress-fill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Video Playback Preview & Upload/Link -->
+      <div class="card">
+        <h2 style="margin-top:0;">3. معاينة الفيديو وربطه بالزائر</h2>
+        <div class="media-stage">
+          <video id="s2-preview-video" controls playsinline class="hidden"></video>
+          <div id="s2-preview-placeholder" class="muted" style="padding:40px; text-align:center;">
+            سيظهر الفيديو المسجّل أو المرفوع هنا للمراجعة قبل الحفظ والربط
+          </div>
+        </div>
+
+        <div class="flex-row mt-2">
+          <button id="s2-upload-btn" class="btn btn-success btn-block" disabled>
+            ☁️ حفظ وربط الفيديو بالرقم الفريد للزائر
+          </button>
+        </div>
+        <div id="s2-result-msg" class="muted mt-1" style="font-size:13px;"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/station2.js"></script>
+</body>
+</html>
