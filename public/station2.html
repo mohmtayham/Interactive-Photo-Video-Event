@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المحطة 2: فيديو 10 ثواني — Station 2</title>
+  <title>Station 2 — 10-Second Video</title>
   <link rel="stylesheet" href="/css/style.css" />
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a href="/" class="brand"><span class="brand-dot"></span> المحطة 2: فيديو 10 ثواني</a>
+    <a href="/" class="brand"><span class="brand-dot"></span> <span data-i18n="s2_brand">المحطة 2: فيديو 10 ثواني</span></a>
     <nav class="nav-links">
-      <a href="/entrance-qr" class="nav-link">QR الدخول</a>
-      <a href="/register" class="nav-link">تسجيل الزوار</a>
-      <a href="/station1" class="nav-link">المحطة 1: التصوير</a>
-      <a href="/station2" class="nav-link active">المحطة 2: الفيديو</a>
-      <a href="/admin" class="nav-link">لوحة التحكم</a>
+      <a href="/entrance-qr" class="nav-link" data-i18n="nav_entrance">QR الدخول</a>
+      <a href="/register" target="_blank" rel="noopener" class="nav-link" data-i18n="nav_register">تسجيل الزوار</a>
+      <a href="/station1" class="nav-link" data-i18n="nav_station1">المحطة 1: التصوير</a>
+      <a href="/station2" class="nav-link active" data-i18n="nav_station2">المحطة 2: الفيديو</a>
+      <a href="/admin" class="nav-link" data-i18n="nav_admin">لوحة التحكم</a>
     </nav>
   </header>
 
@@ -23,11 +23,12 @@
     <div class="grid-2">
       <!-- Left Column: Visitor Lookup & 10s Video Recorder -->
       <div class="card">
-        <h2 style="margin-top:0;">1. تعريف الزائر</h2>
+        <h2 style="margin-top:0;" data-i18n="s1_step1">1. تعريف الزائر</h2>
+        <label class="form-label" for="s2-lookup-input" data-i18n="uid_input_label">الرقم الفريد للزائر (Unique ID)</label>
         <div class="flex-row">
-          <input id="s2-lookup-input" class="form-control" style="flex:1;" placeholder="أدخل الرقم الفريد (مثل EV-12345 أو 12345)" dir="ltr" />
-          <button id="s2-lookup-btn" class="btn btn-primary">بحث</button>
-          <button id="s2-scan-qr-btn" class="btn btn-secondary">📷 مسح QR</button>
+          <input id="s2-lookup-input" class="form-control" style="flex:1; min-width:170px;" data-i18n-placeholder="uid_input_ph" placeholder="مثال: EV-12345 أو 12345" dir="ltr" />
+          <button id="s2-lookup-btn" class="btn btn-primary" data-i18n="btn_search">بحث</button>
+          <button id="s2-scan-qr-btn" class="btn btn-secondary" data-i18n="btn_scan_qr">📷 مسح QR</button>
         </div>
         <div id="qr-reader-s2" class="hidden mt-2" style="max-width:340px; margin-inline:auto;"></div>
 
@@ -35,7 +36,7 @@
           <div class="flex-row" style="justify-content:space-between;">
             <div>
               <strong id="s2-v-name" style="font-size:18px;"></strong>
-              <div id="s2-v-meta" class="muted" style="font-size:13px;"></div>
+              <div id="s2-v-meta" class="muted" style="font-size:13px; direction:ltr; text-align:right;"></div>
             </div>
             <span id="s2-v-code" class="badge badge-primary" style="font-size:14px; direction:ltr;"></span>
           </div>
@@ -43,27 +44,29 @@
 
         <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
 
-        <h2 style="margin-top:0;">2. تصوير فيديو (10 ثواني) أو رفع ملف</h2>
+        <h2 style="margin-top:0;" data-i18n="s2_step2">2. تصوير فيديو (10 ثواني) أو رفع ملف</h2>
         <div class="flex-row">
-          <button id="s2-start-cam-btn" class="btn btn-secondary">🎥 تشغيل الكاميرا</button>
-          <button id="s2-record-btn" class="btn btn-danger" disabled>🔴 ابدأ تسجيل 10 ثواني</button>
+          <button id="s2-start-cam-btn" class="btn btn-secondary" data-i18n="btn_start_cam">🎥 تشغيل الكاميرا</button>
+          <button id="s2-stop-cam-btn" class="btn btn-secondary hidden" data-i18n="btn_stop_cam">⏹️ إيقاف الكاميرا</button>
+          <button id="s2-record-btn" class="btn btn-danger" disabled data-i18n="s2_btn_record">🔴 ابدأ تسجيل 10 ثواني</button>
+          <button id="s2-cancel-rec-btn" class="btn btn-secondary hidden" data-i18n="s2_btn_cancel_rec">إلغاء التسجيل</button>
           <label class="btn btn-secondary" style="cursor:pointer;">
-            📁 رفع فيديو من الجهاز
+            <span data-i18n="s2_btn_upload_file">📁 رفع فيديو</span>
             <input id="s2-file-input" type="file" accept="video/*" class="hidden" />
           </label>
         </div>
 
         <div class="media-stage mt-2">
           <video id="s2-live-video" autoplay playsinline muted class="hidden"></video>
-          <div id="s2-cam-placeholder" class="muted" style="padding:40px; text-align:center;">
+          <div id="s2-cam-placeholder" class="muted" style="padding:36px; text-align:center;" data-i18n="s2_cam_placeholder">
             شغّل الكاميرا لتسجيل فيديو 10 ثواني تلقائياً أو ارفع فيديو جاهز من 360 Booth / كاميرا
           </div>
-          <div id="s2-countdown" class="countdown-overlay hidden">3</div>
+          <div id="s2-countdown" class="countdown-overlay hidden" aria-live="assertive">3</div>
         </div>
 
-        <div id="s2-timer-wrap" class="hidden mt-2">
+        <div id="s2-timer-wrap" class="hidden mt-2" aria-live="polite">
           <div class="flex-row" style="justify-content:space-between; font-size:14px; font-weight:700;">
-            <span style="color:#f87171;">● جاري التسجيل...</span>
+            <span style="color:#f87171;" data-i18n="s2_recording_label">● جاري التسجيل...</span>
             <span id="s2-timer-text" dir="ltr">0.0s / 10.0s</span>
           </div>
           <div class="progress-bar-wrap">
@@ -74,24 +77,36 @@
 
       <!-- Right Column: Video Playback Preview & Upload/Link -->
       <div class="card">
-        <h2 style="margin-top:0;">3. معاينة الفيديو وربطه بالزائر</h2>
+        <h2 style="margin-top:0;" data-i18n="s2_step3">3. معاينة الفيديو وربطه بالزائر</h2>
         <div class="media-stage">
           <video id="s2-preview-video" controls playsinline class="hidden"></video>
-          <div id="s2-preview-placeholder" class="muted" style="padding:40px; text-align:center;">
+          <div id="s2-preview-placeholder" class="muted" style="padding:36px; text-align:center;" data-i18n="s2_preview_placeholder">
             سيظهر الفيديو المسجّل أو المرفوع هنا للمراجعة قبل الحفظ والربط
           </div>
         </div>
 
+        <div id="s2-upload-progress" class="hidden mt-2">
+          <div class="flex-row" style="justify-content:space-between; font-size:13px;">
+            <span data-i18n="s2_uploading_video">جاري رفع الفيديو...</span>
+            <span id="s2-upload-pct" dir="ltr">0%</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div id="s2-upload-fill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
         <div class="flex-row mt-2">
-          <button id="s2-upload-btn" class="btn btn-success btn-block" disabled>
+          <button id="s2-upload-btn" class="btn btn-success" style="flex:1;" disabled data-i18n="s2_btn_upload">
             ☁️ حفظ وربط الفيديو بالرقم الفريد للزائر
           </button>
+          <button id="s2-cancel-upload-btn" class="btn btn-danger hidden" data-i18n="s2_btn_cancel_upload">إلغاء الرفع</button>
         </div>
-        <div id="s2-result-msg" class="muted mt-1" style="font-size:13px;"></div>
+        <div id="s2-result-msg" class="muted mt-1" style="font-size:13px;" aria-live="polite"></div>
       </div>
     </div>
   </main>
 
+  <script src="/js/i18n.js"></script>
   <script src="/js/common.js"></script>
   <script src="/js/station2.js"></script>
 </body>

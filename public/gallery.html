@@ -3,65 +3,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صفحتك الخاصة — Event Gallery</title>
+  <title>Personal Gallery — Event Activation Studio</title>
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
   <main class="container" style="max-width:920px;">
-    <div id="gallery-loading" class="card" style="text-align:center; padding:48px;">
+    <div id="gallery-loading" class="card" style="text-align:center; padding:48px;" data-i18n="gal_loading">
       جاري تحميل ملفاتك...
     </div>
 
     <div id="gallery-error" class="card hidden" style="text-align:center; padding:48px;">
-      <h2>لم يتم العثور على الصفحة</h2>
-      <p class="muted">تأكد من صحة الرابط أو الرقم التعريفي الخاص بك.</p>
+      <h2 data-i18n="gal_not_found_title">لم يتم العثور على الصفحة</h2>
+      <p class="muted" data-i18n="gal_not_found_desc">تأكد من صحة الرابط أو الرقم التعريفي الخاص بك.</p>
+      <button class="btn btn-secondary mt-2" onclick="location.reload()" data-i18n="gal_retry">🔄 إعادة المحاولة</button>
     </div>
 
     <div id="gallery-content" class="hidden">
-      <div style="text-align:center; margin-bottom:28px;">
+      <div style="text-align:center; margin-bottom:26px;">
         <span id="g-event-name" class="badge badge-primary">Event Experience</span>
-        <h1 style="margin:12px 0 6px; font-size:30px;">أهلاً <span id="g-visitor-name"></span> ✨</h1>
-        <p class="muted" style="margin:0;">
-          رقمك التعريفي: <strong id="g-unique-id" dir="ltr"></strong> — يمكنك استعراض وتحميل صورك وفيديوهاتك بجودتها الكاملة.
+        <h1 style="margin:12px 0 6px; font-size:clamp(22px, 6vw, 30px);"><span data-i18n="gal_welcome">أهلاً</span> <span id="g-visitor-name"></span> ✨</h1>
+        <p class="muted" style="margin:0; font-size:14px;">
+          <span data-i18n="gal_uid_prefix">رقمك التعريفي:</span> <strong id="g-unique-id" dir="ltr"></strong> <span data-i18n="gal_uid_suffix">— يمكنك استعراض وتحميل صورك وفيديوهاتك بجودتها الكاملة.</span>
         </p>
       </div>
 
       <div class="grid-2">
         <!-- Branded Photo Card -->
         <div class="card">
-          <h3 style="margin-top:0;">📸 صورتك الفوتوغرافية</h3>
+          <h3 style="margin-top:0;" data-i18n="gal_photo_title">📸 صورتك الفوتوغرافية</h3>
           <div id="g-photo-box" class="media-stage">
             <img id="g-photo-img" src="" alt="Event Photo" class="hidden" />
-            <div id="g-photo-empty" class="muted" style="padding:36px; text-align:center;">
+            <div id="g-photo-empty" class="muted" style="padding:36px; text-align:center;" data-i18n="gal_photo_empty">
               لم يتم التقاط الصورة في المحطة 1 بعد
             </div>
           </div>
           <div class="flex-row mt-2">
-            <a id="g-photo-download" href="#" download class="btn btn-primary btn-block hidden">⬇️ تحميل الصورة (HD)</a>
+            <a id="g-photo-download" href="#" download class="btn btn-primary btn-block hidden" data-i18n="gal_photo_dl">⬇️ تحميل الصورة (HD)</a>
           </div>
         </div>
 
         <!-- 10-Second Video Card -->
         <div class="card">
-          <h3 style="margin-top:0;">🎬 فيديو الـ 10 ثواني</h3>
+          <h3 style="margin-top:0;" data-i18n="gal_video_title">🎬 فيديو الـ 10 ثواني</h3>
           <div id="g-video-box" class="media-stage">
             <video id="g-video-el" controls playsinline class="hidden"></video>
-            <div id="g-video-empty" class="muted" style="padding:36px; text-align:center;">
+            <div id="g-video-empty" class="muted" style="padding:36px; text-align:center;" data-i18n="gal_video_empty">
               لم يتم تصوير الفيديو في المحطة 2 بعد
             </div>
           </div>
           <div class="flex-row mt-2">
-            <a id="g-video-download" href="#" download class="btn btn-primary btn-block hidden">⬇️ تحميل الفيديو</a>
+            <a id="g-video-download" href="#" download class="btn btn-primary btn-block hidden" data-i18n="gal_video_dl">⬇️ تحميل الفيديو</a>
           </div>
         </div>
       </div>
 
-      <div style="text-align:center; margin-top:26px;">
-        <button id="g-share-btn" class="btn btn-secondary">🔗 مشاركة رابط صفحتي</button>
+      <div class="flex-row mt-3" style="justify-content:center;">
+        <button id="g-refresh-btn" class="btn btn-secondary" data-i18n="gal_refresh">🔄 تحديث الملفات</button>
+        <button id="g-share-btn" class="btn btn-secondary" data-i18n="gal_share">🔗 مشاركة رابط صفحتي</button>
       </div>
     </div>
   </main>
 
+  <script src="/js/i18n.js"></script>
   <script src="/js/common.js"></script>
   <script src="/js/gallery.js"></script>
 </body>

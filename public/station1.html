@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المحطة 1: التصوير والطباعة — Station 1</title>
+  <title>Station 1 — Photo &amp; Print</title>
   <link rel="stylesheet" href="/css/style.css" />
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a href="/" class="brand"><span class="brand-dot"></span> المحطة 1: التصوير والطباعة</a>
+    <a href="/" class="brand"><span class="brand-dot"></span> <span data-i18n="s1_brand">المحطة 1: التصوير والطباعة</span></a>
     <nav class="nav-links">
-      <a href="/entrance-qr" class="nav-link">QR الدخول</a>
-      <a href="/register" class="nav-link">تسجيل الزوار</a>
-      <a href="/station1" class="nav-link active">المحطة 1: التصوير</a>
-      <a href="/station2" class="nav-link">المحطة 2: الفيديو</a>
-      <a href="/admin" class="nav-link">لوحة التحكم</a>
+      <a href="/entrance-qr" class="nav-link" data-i18n="nav_entrance">QR الدخول</a>
+      <a href="/register" target="_blank" rel="noopener" class="nav-link" data-i18n="nav_register">تسجيل الزوار</a>
+      <a href="/station1" class="nav-link active" data-i18n="nav_station1">المحطة 1: التصوير</a>
+      <a href="/station2" class="nav-link" data-i18n="nav_station2">المحطة 2: الفيديو</a>
+      <a href="/admin" class="nav-link" data-i18n="nav_admin">لوحة التحكم</a>
     </nav>
   </header>
 
@@ -23,11 +23,12 @@
     <div class="grid-2">
       <!-- Left Column: Visitor Lookup & Photo Source -->
       <div class="card">
-        <h2 style="margin-top:0;">1. تعريف الزائر</h2>
+        <h2 style="margin-top:0;" data-i18n="s1_step1">1. تعريف الزائر</h2>
+        <label class="form-label" for="lookup-input" data-i18n="uid_input_label">الرقم الفريد للزائر (Unique ID)</label>
         <div class="flex-row">
-          <input id="lookup-input" class="form-control" style="flex:1;" placeholder="أدخل الرقم الفريد (مثل EV-12345 أو 12345)" dir="ltr" />
-          <button id="lookup-btn" class="btn btn-primary">بحث</button>
-          <button id="scan-qr-btn" class="btn btn-secondary">📷 مسح QR</button>
+          <input id="lookup-input" class="form-control" style="flex:1; min-width:170px;" data-i18n-placeholder="uid_input_ph" placeholder="مثال: EV-12345 أو 12345" dir="ltr" />
+          <button id="lookup-btn" class="btn btn-primary" data-i18n="btn_search">بحث</button>
+          <button id="scan-qr-btn" class="btn btn-secondary" data-i18n="btn_scan_qr">📷 مسح QR</button>
         </div>
         <div id="qr-reader-s1" class="hidden mt-2" style="max-width:340px; margin-inline:auto;"></div>
 
@@ -35,7 +36,7 @@
           <div class="flex-row" style="justify-content:space-between;">
             <div>
               <strong id="v-name" style="font-size:18px;"></strong>
-              <div id="v-meta" class="muted" style="font-size:13px;"></div>
+              <div id="v-meta" class="muted" style="font-size:13px; direction:ltr; text-align:right;"></div>
             </div>
             <span id="v-code" class="badge badge-primary" style="font-size:14px; direction:ltr;"></span>
           </div>
@@ -43,38 +44,42 @@
 
         <hr style="border:none; border-top:1px solid var(--border); margin:20px 0;" />
 
-        <h2 style="margin-top:0;">2. مصدر الصورة</h2>
+        <h2 style="margin-top:0;" data-i18n="s1_step2">2. مصدر الصورة</h2>
         <div class="flex-row">
-          <button id="start-cam-btn" class="btn btn-secondary">🎥 تشغيل الكاميرا</button>
-          <button id="capture-btn" class="btn btn-primary" disabled>📸 التقاط (عدّاد 3 ثواني)</button>
+          <button id="start-cam-btn" class="btn btn-secondary" data-i18n="btn_start_cam">🎥 تشغيل الكاميرا</button>
+          <button id="stop-cam-btn" class="btn btn-secondary hidden" data-i18n="btn_stop_cam">⏹️ إيقاف الكاميرا</button>
+          <button id="capture-btn" class="btn btn-primary" disabled data-i18n="s1_btn_capture">📸 التقاط (عدّاد 3 ثواني)</button>
           <label class="btn btn-secondary" style="cursor:pointer;">
-            📁 رفع صورة من الجهاز
+            <span data-i18n="s1_btn_upload_file">📁 رفع صورة</span>
             <input id="photo-file-input" type="file" accept="image/*" class="hidden" />
           </label>
         </div>
 
-        <!-- Optional DSLR Hot-Folder Bar -->
-        <div id="hotfolder-bar" class="mt-2" style="background:var(--surface-2); border-radius:10px; padding:10px 14px; font-size:13px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
-          <span id="hotfolder-status" class="muted">مجلد كاميرا DSLR: بانتظار صورة جديدة...</span>
-          <button id="use-hotfolder-btn" class="btn btn-secondary btn-sm hidden">استخدام آخر صورة DSLR</button>
+        <!-- DSLR Hot-Folder Picker -->
+        <div id="hotfolder-bar" class="mt-2" style="background:var(--surface-2); border-radius:10px; padding:10px 14px; font-size:13px;">
+          <div class="flex-row" style="justify-content:space-between;">
+            <span id="hotfolder-status" class="muted" data-i18n="s1_hotfolder_waiting">مجلد كاميرا DSLR: بانتظار صور جديدة...</span>
+            <button id="use-hotfolder-btn" class="btn btn-secondary btn-sm hidden" data-i18n="s1_btn_use_latest">استخدام الأحدث</button>
+          </div>
+          <div id="hotfolder-grid" class="hotfolder-grid hidden"></div>
         </div>
 
         <div class="media-stage mt-2" id="camera-stage">
           <video id="webcam-video" autoplay playsinline muted class="hidden"></video>
-          <div id="cam-placeholder" class="muted" style="padding:40px; text-align:center;">
-            شغّل الكاميرا أو ارفع صورة من مجلد الكاميرا لدمج الإطار والاسم تلقائياً
+          <div id="cam-placeholder" class="muted" style="padding:36px; text-align:center;" data-i18n="s1_cam_placeholder">
+            شغّل الكاميرا أو ارفع صورة من الجهاز / مجلد DSLR لدمج الإطار والاسم تلقائياً
           </div>
-          <div id="s1-countdown" class="countdown-overlay hidden">3</div>
+          <div id="s1-countdown" class="countdown-overlay hidden" aria-live="assertive">3</div>
         </div>
       </div>
 
       <!-- Right Column: Branded Overlay Preview, Save & Print -->
       <div class="card">
         <div class="flex-row" style="justify-content:space-between; margin-bottom:12px;">
-          <h2 style="margin:0;">3. المعاينة مع الإطار والاسم</h2>
-          <select id="ratio-select" class="form-control" style="width:auto; padding:6px 10px; font-size:13px;">
-            <option value="portrait">عمودي للطباعة (4:6 Portrait)</option>
-            <option value="landscape">أفقي للطباعة (6:4 Landscape)</option>
+          <h2 style="margin:0;" data-i18n="s1_step3">3. المعاينة مع الإطار والاسم</h2>
+          <select id="ratio-select" aria-label="Print orientation" class="form-control" style="width:auto; padding:6px 10px; font-size:13px;">
+            <option value="portrait" data-i18n="s1_ratio_portrait">عمودي للطباعة (4:6 Portrait)</option>
+            <option value="landscape" data-i18n="s1_ratio_landscape">أفقي للطباعة (6:4 Landscape)</option>
           </select>
         </div>
 
@@ -82,20 +87,31 @@
           <canvas id="overlay-canvas" width="1200" height="1800"></canvas>
         </div>
 
-        <div class="flex-row mt-2">
-          <button id="save-photo-btn" class="btn btn-success" style="flex:1;" disabled>💾 حفظ وربط الصورة بالزائر</button>
-          <button id="print-photo-btn" class="btn btn-primary" disabled>🖨️ طباعة فورية</button>
+        <div id="s1-upload-progress" class="hidden mt-2">
+          <div class="flex-row" style="justify-content:space-between; font-size:13px;">
+            <span data-i18n="s1_uploading_photo">جاري رفع الصورة...</span>
+            <span id="s1-upload-pct" dir="ltr">0%</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div id="s1-upload-fill" class="progress-bar-fill"></div>
+          </div>
         </div>
-        <div id="s1-result-msg" class="muted mt-1" style="font-size:13px;"></div>
+
+        <div class="flex-row mt-2">
+          <button id="save-photo-btn" class="btn btn-success" style="flex:1;" disabled data-i18n="s1_btn_save">💾 حفظ وربط الصورة بالزائر</button>
+          <button id="cancel-photo-upload-btn" class="btn btn-danger hidden" data-i18n="btn_cancel">إلغاء</button>
+          <button id="print-photo-btn" class="btn btn-primary" disabled data-i18n="s1_btn_print">🖨️ طباعة فورية</button>
+        </div>
+        <div id="s1-result-msg" class="muted mt-1" style="font-size:13px;" aria-live="polite"></div>
       </div>
     </div>
   </main>
 
-  <!-- Dedicated Full-Bleed Print Container -->
   <div id="print-photo-area">
     <img id="print-photo-img" src="" alt="Printable Photo" />
   </div>
 
+  <script src="/js/i18n.js"></script>
   <script src="/js/common.js"></script>
   <script src="/js/station1.js"></script>
 </body>

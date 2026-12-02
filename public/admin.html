@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة التحكم — Event Activation Admin</title>
+  <title>Admin Dashboard — Event Activation Studio</title>
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
   <header class="topbar">
-    <a href="/" class="brand"><span class="brand-dot"></span> لوحة التحكم والإدارة</a>
+    <a href="/" class="brand"><span class="brand-dot"></span> <span data-i18n="adm_brand">لوحة التحكم والإدارة</span></a>
     <nav class="nav-links">
-      <a href="/entrance-qr" class="nav-link">QR الدخول</a>
-      <a href="/register" class="nav-link">تسجيل الزوار</a>
-      <a href="/station1" class="nav-link">المحطة 1</a>
-      <a href="/station2" class="nav-link">المحطة 2</a>
-      <a href="/admin" class="nav-link active">لوحة التحكم</a>
+      <a href="/entrance-qr" class="nav-link" data-i18n="nav_entrance">QR الدخول</a>
+      <a href="/register" target="_blank" rel="noopener" class="nav-link" data-i18n="nav_register">تسجيل الزوار</a>
+      <a href="/station1" class="nav-link" data-i18n="nav_station1_short">المحطة 1</a>
+      <a href="/station2" class="nav-link" data-i18n="nav_station2_short">المحطة 2</a>
+      <a href="/admin" class="nav-link active" data-i18n="nav_admin">لوحة التحكم</a>
     </nav>
   </header>
 
@@ -22,52 +22,68 @@
     <!-- KPI Row -->
     <div class="grid-4">
       <div class="kpi-card">
-        <div class="kpi-label">إجمالي الزوار المسجلين</div>
+        <div class="kpi-label" data-i18n="adm_kpi_total">إجمالي الزوار المسجلين</div>
         <div id="kpi-total" class="kpi-value">0</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">صور المحطة 1</div>
-        <div id="kpi-photos" class="kpi-value" style="color:#818cf8;">0</div>
+        <div class="kpi-label" data-i18n="adm_kpi_media">صور المحطة 1 / فيديو 2</div>
+        <div id="kpi-media" class="kpi-value" style="color:#818cf8;">0 / 0</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">فيديوهات المحطة 2</div>
-        <div id="kpi-videos" class="kpi-value" style="color:#f472b6;">0</div>
+        <div class="kpi-label" data-i18n="adm_kpi_smtp">إيميلات فعلية (SMTP)</div>
+        <div id="kpi-emails-smtp" class="kpi-value" style="color:#34d399;">0</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">إيميلات مُرسلة</div>
-        <div id="kpi-emails" class="kpi-value" style="color:#34d399;">0</div>
+        <div class="kpi-label" data-i18n="adm_kpi_local">معاينة محلية / بانتظار</div>
+        <div id="kpi-emails-local" class="kpi-value" style="color:#fbbf24;">0 / 0</div>
+      </div>
+    </div>
+
+    <!-- SMTP Verification & Test Bar -->
+    <div class="card mt-3">
+      <div class="flex-row" style="justify-content:space-between;">
+        <div id="smtp-banner" style="font-size:13.5px;" data-i18n="adm_smtp_checking">جاري فحص حالة البريد الإلكتروني...</div>
+        <div class="flex-row">
+          <button id="verify-smtp-btn" class="btn btn-secondary btn-sm" data-i18n="adm_btn_verify_smtp">🔍 فحص اتصال SMTP</button>
+          <input id="test-email-input" class="form-control" type="email" dir="ltr" style="width:210px; padding:7px 10px; font-size:13px;" placeholder="test@gmail.com" />
+          <button id="send-test-email-btn" class="btn btn-primary btn-sm" data-i18n="adm_btn_test_email">✉️ رسالة تجريبية</button>
+        </div>
       </div>
     </div>
 
     <!-- Visitors Directory -->
     <div class="card mt-3">
-      <div class="flex-row" style="justify-content:space-between; margin-bottom:16px;">
-        <h2 style="margin:0;">سجل الزوار والملفات المرتبطة</h2>
+      <div class="flex-row" style="justify-content:space-between; margin-bottom:14px;">
+        <h2 style="margin:0;" data-i18n="adm_visitors_title">سجل الزوار والملفات المرتبطة</h2>
         <div class="flex-row">
-          <input id="admin-search" class="form-control" style="width:240px; padding:8px 12px;" placeholder="بحث بالاسم أو الرقم أو الإيميل..." />
-          <button id="send-all-btn" class="btn btn-primary btn-sm">✉️ إرسال الإيميل لكل الجاهزين</button>
-          <a href="/api/admin/export-csv" class="btn btn-secondary btn-sm">📊 تصدير CSV</a>
-          <button id="refresh-btn" class="btn btn-secondary btn-sm">🔄 تحديث</button>
+          <input id="admin-search" class="form-control" style="width:210px; padding:8px 12px;" data-i18n-placeholder="adm_search_ph" placeholder="بحث بالاسم أو الرقم أو الإيميل..." />
+          <select id="admin-filter" aria-label="Filter visitors" class="form-control" style="width:auto; padding:8px 10px; font-size:13px;">
+            <option value="all" data-i18n="adm_filter_all">الكل</option>
+            <option value="complete" data-i18n="adm_filter_complete">مكتمل (صورة + فيديو)</option>
+            <option value="pending_email" data-i18n="adm_filter_pending">بانتظار إرسال فعلي</option>
+            <option value="failed" data-i18n="adm_filter_failed">فشل الإرسال</option>
+          </select>
+          <button id="send-all-btn" class="btn btn-primary btn-sm" data-i18n="adm_btn_send_all">✉️ إرسال للجاهزين</button>
+          <a href="/api/admin/export-csv" class="btn btn-secondary btn-sm" data-i18n="adm_btn_csv">📊 تصدير CSV</a>
+          <button id="refresh-btn" class="btn btn-secondary btn-sm" data-i18n="adm_btn_refresh">🔄 تحديث</button>
         </div>
       </div>
 
-      <div id="smtp-banner" class="muted" style="font-size:13px; margin-bottom:14px;"></div>
-
       <div class="table-wrap">
-        <table>
+        <table class="responsive-table">
           <thead>
             <tr>
-              <th>Unique ID</th>
-              <th>الاسم</th>
-              <th>الإيميل / الهاتف</th>
-              <th>المحطة 1 (صورة)</th>
-              <th>المحطة 2 (فيديو)</th>
-              <th>حالة الإيميل</th>
-              <th>إجراءات</th>
+              <th data-i18n="adm_th_uid">Unique ID</th>
+              <th data-i18n="adm_th_name">الاسم</th>
+              <th data-i18n="adm_th_contact">الإيميل / الهاتف</th>
+              <th data-i18n="adm_th_s1">المحطة 1 (صورة)</th>
+              <th data-i18n="adm_th_s2">المحطة 2 (فيديو)</th>
+              <th data-i18n="adm_th_email">حالة الإيميل</th>
+              <th data-i18n="adm_th_actions">إجراءات</th>
             </tr>
           </thead>
           <tbody id="visitors-tbody">
-            <tr><td colspan="7" class="muted" style="text-align:center;">جاري التحميل...</td></tr>
+            <tr><td colspan="7" class="muted" style="text-align:center;" data-i18n="loading">جاري التحميل...</td></tr>
           </tbody>
         </table>
       </div>
@@ -75,54 +91,66 @@
 
     <!-- Event Branding & Automation Settings -->
     <div class="card mt-3">
-      <h2 style="margin-top:0;">إعدادات الفعالية والهوية والإرسال التلقائي</h2>
+      <h2 style="margin-top:0;" data-i18n="adm_settings_title">إعدادات الفعالية والهوية والإرسال التلقائي</h2>
+      <div id="admin-localhost-warn" class="alert-banner alert-warning hidden">
+        ⚠️ <span data-i18n="adm_localhost_warn">الرابط الأساسي مضبوط على localhost — لن تعمل روابط الـ QR أو الإيميل على هواتف الزوار حتى تضبطه على رابط HTTPS أو IP الشبكة.</span>
+      </div>
       <form id="settings-form" class="grid-2">
         <div class="form-group">
-          <label class="form-label" for="set-event-name">اسم الفعالية (يظهر على إطار الصورة والإيميل)</label>
+          <label class="form-label" for="set-event-name" data-i18n="adm_set_name">اسم الفعالية (يظهر على إطار الصورة والإيميل)</label>
           <input id="set-event-name" class="form-control" type="text" required />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="set-event-subtitle">الوصف الفرعي / التاريخ</label>
+          <label class="form-label" for="set-event-subtitle" data-i18n="adm_set_subtitle">الوصف الفرعي / التاريخ</label>
           <input id="set-event-subtitle" class="form-control" type="text" />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="set-base-url">الرابط الأساسي للنظام (Base URL لرموز QR والإيميل)</label>
-          <input id="set-base-url" class="form-control" type="url" dir="ltr" placeholder="http://192.168.1.50:3000" />
+          <label class="form-label" for="set-base-url" data-i18n="adm_set_baseurl">الرابط الأساسي للنظام (Base URL لرموز QR والإيميل)</label>
+          <input id="set-base-url" class="form-control" type="url" dir="ltr" placeholder="https://your-domain.com" required />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="set-email-mode">توقيت الإرسال التلقائي للإيميل</label>
+          <label class="form-label" for="set-email-mode" data-i18n="adm_set_email_mode">توقيت الإرسال التلقائي للإيميل</label>
           <select id="set-email-mode" class="form-control">
-            <option value="both">تلقائي عند اكتمال الصورة + الفيديو معاً (مُوصى به)</option>
-            <option value="any">تلقائي فور رفع أي ملف (صورة أو فيديو)</option>
-            <option value="manual">يدوي (إرسال دفعة واحدة نهاية اليوم)</option>
+            <option value="both" data-i18n="adm_mode_both">تلقائي عند اكتمال الصورة + الفيديو معاً (مُوصى به)</option>
+            <option value="any" data-i18n="adm_mode_any">تلقائي فور رفع أي ملف (صورة أو فيديو)</option>
+            <option value="manual" data-i18n="adm_mode_manual">يدوي (إرسال دفعة واحدة نهاية اليوم)</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="set-primary">اللون الأساسي لإطار الصورة (Primary)</label>
+          <label class="form-label" for="set-overlay-pos" data-i18n="adm_set_overlay_pos">موضع شريط الاسم والإطار في المحطة 1</label>
+          <select id="set-overlay-pos" class="form-control">
+            <option value="bottom" data-i18n="adm_pos_bottom">أسفل الصورة (Bottom Bar)</option>
+            <option value="top" data-i18n="adm_pos_top">أعلى الصورة (Top Bar)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="set-email-subject" data-i18n="adm_set_subject">عنوان رسالة الإيميل</label>
+          <input id="set-email-subject" class="form-control" type="text" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="set-primary" data-i18n="adm_set_primary">اللون الأساسي لإطار الصورة (Primary)</label>
           <input id="set-primary" class="form-control" type="color" style="height:46px; padding:4px;" />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="set-accent">اللون الثانوي (Accent)</label>
+          <label class="form-label" for="set-accent" data-i18n="adm_set_accent">اللون الثانوي (Accent)</label>
           <input id="set-accent" class="form-control" type="color" style="height:46px; padding:4px;" />
         </div>
 
-        <div class="form-group" style="grid-column: 1 / -1;">
-          <label class="form-label" for="set-email-subject">عنوان رسالة الإيميل</label>
-          <input id="set-email-subject" class="form-control" type="text" />
-        </div>
-
         <div style="grid-column: 1 / -1;">
-          <button type="submit" class="btn btn-primary">💾 حفظ الإعدادات</button>
+          <button type="submit" class="btn btn-primary" data-i18n="adm_btn_save_settings">💾 حفظ الإعدادات</button>
         </div>
       </form>
     </div>
   </main>
 
+  <script src="/js/i18n.js"></script>
   <script src="/js/common.js"></script>
   <script src="/js/admin.js"></script>
 </body>

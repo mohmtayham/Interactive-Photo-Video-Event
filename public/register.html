@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تسجيل الزائر — Event Registration</title>
+  <title>Event Registration</title>
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
   <main class="container-sm">
     <div style="text-align:center; margin-bottom:22px;">
-      <span class="badge badge-primary">تسجيل سريع للزوار</span>
-      <h1 id="reg-event-name" style="margin:10px 0 4px; font-size:26px;">تسجيل الحضور</h1>
+      <span class="badge badge-primary" data-i18n="reg_badge">تسجيل سريع للزوار</span>
+      <h1 id="reg-event-name" style="margin:10px 0 4px; font-size:26px;" data-i18n="reg_heading">تسجيل الحضور</h1>
       <p id="reg-event-subtitle" class="muted" style="margin:0; font-size:14px;"></p>
     </div>
 
@@ -18,26 +18,26 @@
     <div id="register-form-card" class="card">
       <form id="visitor-form">
         <div class="form-group">
-          <label class="form-label" for="full_name">الاسم الكامل *</label>
-          <input id="full_name" name="full_name" class="form-control" type="text" required placeholder="مثال: أحمد العجلاني" />
+          <label class="form-label" for="full_name" data-i18n="reg_name_label">الاسم الكامل *</label>
+          <input id="full_name" name="full_name" class="form-control" type="text" required data-i18n-placeholder="reg_name_ph" placeholder="مثال: أحمد العجلاني" />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="email">البريد الإلكتروني * (لاستلام الصور والفيديو)</label>
+          <label class="form-label" for="email" data-i18n="reg_email_label">البريد الإلكتروني * (لاستلام الصور والفيديو)</label>
           <input id="email" name="email" class="form-control" type="email" required placeholder="name@example.com" dir="ltr" />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="phone">رقم الهاتف / واتساب *</label>
+          <label class="form-label" for="phone" data-i18n="reg_phone_label">رقم الهاتف / واتساب *</label>
           <input id="phone" name="phone" class="form-control" type="tel" required placeholder="+963 9xx xxx xxx" dir="ltr" />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="company">الشركة أو حساب إنستغرام (اختياري)</label>
-          <input id="company" name="company" class="form-control" type="text" placeholder="مثال: @username أو اسم الشركة" />
+          <label class="form-label" for="company" data-i18n="reg_company_label">الشركة أو حساب إنستغرام (اختياري)</label>
+          <input id="company" name="company" class="form-control" type="text" data-i18n-placeholder="reg_company_ph" placeholder="مثال: @username أو اسم الشركة" />
         </div>
 
-        <button id="submit-btn" type="submit" class="btn btn-primary btn-block mt-2">
+        <button id="submit-btn" type="submit" class="btn btn-primary btn-block mt-2" data-i18n="reg_submit_btn">
           احصل على بطاقتك الرقمية (QR Pass)
         </button>
       </form>
@@ -46,32 +46,33 @@
     <!-- Step 2: Personal Digital Pass -->
     <div id="pass-section" class="hidden">
       <div class="pass-card">
-        <span class="badge badge-success">تم التسجيل بنجاح ✓</span>
+        <span class="badge badge-success" data-i18n="reg_success_badge">تم التسجيل بنجاح ✓</span>
         <h2 id="pass-name" style="margin:12px 0 4px; font-size:24px;"></h2>
-        <div class="muted" style="font-size:13px;">رقمك التعريفي الفريد (Unique ID)</div>
+        <div class="muted" style="font-size:13px;" data-i18n="reg_uid_label">رقمك التعريفي الفريد (Unique ID)</div>
         <div id="pass-code" class="pass-code">EV-00000</div>
 
         <div class="qr-frame">
           <img id="pass-qr-img" src="" alt="Personal QR Code" />
         </div>
 
-        <p class="muted" style="font-size:14px; margin:8px 0 18px;">
-          أظهر هذا الكود في <strong>محطة التصوير (Station 1)</strong> و<strong>محطة الفيديو (Station 2)</strong> لربط ملفاتك تلقائياً وإرسالها إلى إيميلك.
+        <p class="muted" style="font-size:14px; margin:8px 0 18px;" data-i18n="reg_pass_hint">
+          أظهر هذا الكود في محطة التصوير (Station 1) ومحطة الفيديو (Station 2) لربط ملفاتك تلقائياً وإرسالها إلى إيميلك.
         </p>
 
         <div class="flex-row" style="justify-content:center;">
-          <button id="download-pass-btn" class="btn btn-primary">💾 حفظ البطاقة كصورة</button>
-          <a id="open-gallery-link" href="#" class="btn btn-secondary">🖼️ صفحتي الخاصة</a>
+          <button id="download-pass-btn" class="btn btn-primary" data-i18n="reg_download_pass">💾 حفظ البطاقة كصورة</button>
+          <a id="open-gallery-link" href="#" class="btn btn-secondary" data-i18n="reg_open_gallery">🖼️ صفحتي الخاصة</a>
         </div>
       </div>
 
       <div style="text-align:center; margin-top:18px;">
-        <button id="new-reg-btn" class="btn btn-secondary btn-sm">تسجيل زائر آخر</button>
+        <button id="new-reg-btn" class="btn btn-secondary btn-sm" data-i18n="reg_new_visitor">تسجيل زائر آخر</button>
       </div>
     </div>
   </main>
 
   <canvas id="pass-export-canvas" width="900" height="1280" class="hidden"></canvas>
+  <script src="/js/i18n.js"></script>
   <script src="/js/common.js"></script>
   <script src="/js/register.js"></script>
 </body>

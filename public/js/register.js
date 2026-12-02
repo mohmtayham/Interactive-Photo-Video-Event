@@ -15,7 +15,7 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = document.getElementById('submit-btn');
   btn.disabled = true;
-  btn.textContent = 'جاري إنشاء البطاقة...';
+  btn.textContent = t('reg_submitting');
 
   try {
     const payload = {
@@ -40,21 +40,18 @@ form.addEventListener('submit', async (e) => {
     formCard.classList.add('hidden');
     passSection.classList.remove('hidden');
 
-    showToast(
-      data.is_existing
-        ? 'تم استرجاع بطاقتك المسجلة مسبقاً بنجاح!'
-        : 'تم التسجيل بنجاح! احتفظ برمز الـ QR الخاص بك.'
-    );
+    showToast(data.is_existing ? t('reg_toast_existing') : t('reg_toast_new'));
   } catch (err) {
     showToast(err.message, true);
   } finally {
     btn.disabled = false;
-    btn.textContent = 'احصل على بطاقتك الرقمية (QR Pass)';
+    btn.textContent = t('reg_submit_btn');
   }
 });
 
 document.getElementById('new-reg-btn').addEventListener('click', () => {
   form.reset();
+  currentPassData = null;
   passSection.classList.add('hidden');
   formCard.classList.remove('hidden');
 });
@@ -75,44 +72,47 @@ document.getElementById('download-pass-btn').addEventListener('click', () => {
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, w, h);
 
-  // Top gradient bar
   const topGrad = ctx.createLinearGradient(0, 0, w, 0);
   topGrad.addColorStop(0, primary);
   topGrad.addColorStop(1, accent);
   ctx.fillStyle = topGrad;
   ctx.fillRect(0, 0, w, 24);
 
+  const maxTextW = w - 100;
   ctx.textAlign = 'center';
+
   ctx.fillStyle = '#e2e8f0';
-  ctx.font = 'bold 42px sans-serif';
-  ctx.fillText(eventSettings.event_name || 'Event Pass', w / 2, 130);
+  drawFittedText(ctx, eventSettings.event_name || 'Event Pass', w / 2, 125, maxTextW, 42, 'bold');
 
   ctx.fillStyle = '#94a3b8';
-  ctx.font = '26px sans-serif';
-  ctx.fillText(eventSettings.event_subtitle || 'Personal QR Pass', w / 2, 180);
+  drawFittedText(ctx, eventSettings.event_subtitle || 'Personal QR Pass', w / 2, 178, maxTextW, 26, '500');
 
   ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 54px sans-serif';
-  ctx.fillText(currentPassData.visitor.full_name, w / 2, 290);
+  drawFittedText(ctx, currentPassData.visitor.full_name, w / 2, 285, maxTextW, 54, 'bold');
 
   ctx.fillStyle = '#a5b4fc';
-  ctx.font = 'bold 68px monospace';
-  ctx.fillText(currentPassData.visitor.unique_id, w / 2, 385);
+  drawFittedText(ctx, currentPassData.visitor.unique_id, w / 2, 380, maxTextW, 66, 'bold', 'monospace');
 
   const qrImg = new Image();
   qrImg.onload = () => {
     const boxSize = 520;
     const bx = (w - boxSize) / 2;
-    const by = 450;
+    const by = 440;
     ctx.fillStyle = '#ffffff';
     ctx.beginPath();
-    ctx.roundRect(bx, by, boxSize, boxSize, 32);
+    if (ctx.roundRect) {
+      ctx.roundRect(bx, by, boxSize, boxSize, 32);
+    } else {
+      ctx.rect(bx, by, boxSize, boxSize);
+    }
     ctx.fill();
     ctx.drawImage(qrImg, bx + 35, by + 35, boxSize - 70, boxSize - 70);
 
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '28px sans-serif';
-    ctx.fillText('Show this QR at Station 1 (Photo) & Station 2 (Video)', w / 2, 1080);
+    ctx.fillStyle = '#e2e8f0';
+    drawFittedText(ctx, 'أظهر هذا الكود في المحطة 1 (التصوير) والمحطة 2 (الفيديو)', w / 2, 1065, maxTextW, 28, 'bold');
+
+    ctx.fillStyle = '#94a3b8';
+    drawFittedText(ctx, 'Show this QR at Station 1 (Photo) & Station 2 (Video)', w / 2, 1118, maxTextW, 24, '500');
 
     const link = document.createElement('a');
     link.download = `EventPass_${currentPassData.visitor.unique_id}.png`;

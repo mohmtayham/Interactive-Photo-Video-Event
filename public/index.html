@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Event Activation Studio — المركز الرئيسي</title>
+  <title>Event Activation Studio</title>
   <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
   <header class="topbar">
     <a href="/" class="brand"><span class="brand-dot"></span> Event Activation Studio</a>
     <nav class="nav-links">
-      <a href="/entrance-qr" class="nav-link">QR الدخول</a>
-      <a href="/register" class="nav-link">تسجيل الزوار</a>
-      <a href="/station1" class="nav-link">المحطة 1: التصوير</a>
-      <a href="/station2" class="nav-link">المحطة 2: الفيديو</a>
-      <a href="/admin" class="nav-link">لوحة التحكم</a>
+      <a href="/entrance-qr" class="nav-link" data-i18n="nav_entrance">QR الدخول</a>
+      <a href="/register" target="_blank" rel="noopener" class="nav-link" data-i18n="nav_register">تسجيل الزوار</a>
+      <a href="/station1" class="nav-link" data-i18n="nav_station1">المحطة 1: التصوير</a>
+      <a href="/station2" class="nav-link" data-i18n="nav_station2">المحطة 2: الفيديو</a>
+      <a href="/admin" class="nav-link" data-i18n="nav_admin">لوحة التحكم</a>
     </nav>
   </header>
 
   <main class="container">
     <div style="text-align:center; max-width:720px; margin: 16px auto 36px;">
-      <span class="badge badge-primary">Interactive Photo &amp; Video Activation</span>
-      <h1 id="hub-event-name" style="font-size:34px; margin:12px 0 8px;">نظام تجربة الزوار التفاعلية</h1>
-      <p id="hub-event-subtitle" class="muted" style="margin:0; font-size:16px;">
+      <span class="badge badge-primary" data-i18n="hub_badge">تجربة التصوير والفيديو التفاعلية</span>
+      <h1 id="hub-event-name" style="font-size:34px; margin:12px 0 8px;" data-i18n="hub_title">نظام تجربة الزوار التفاعلية</h1>
+      <p id="hub-event-subtitle" class="muted" style="margin:0; font-size:16px;" data-i18n="hub_subtitle">
         تسجيل مرة واحدة برمز QR ← صورة مطبوعة تلقائياً بالاسم ← فيديو 10 ثواني ← إرسال تلقائي للإيميل
       </p>
     </div>
@@ -30,65 +30,67 @@
     <div class="grid-3">
       <a href="/entrance-qr" class="card" style="display:block;">
         <div style="font-size:32px;">📲</div>
-        <h3 style="margin:10px 0 6px;">1. بوستر QR الدخول</h3>
-        <p class="muted" style="margin:0; font-size:14px;">
+        <h3 style="margin:10px 0 6px;" data-i18n="hub_c1_title">1. بوستر QR الدخول</h3>
+        <p class="muted" style="margin:0; font-size:14px;" data-i18n="hub_c1_desc">
           شاشة أو بوستر قابل للطباعة عند مدخل الفعالية ليمسحه الزوار ويفتحوا فورم التسجيل.
         </p>
       </a>
 
       <a href="/register" class="card" style="display:block;">
         <div style="font-size:32px;">🪪</div>
-        <h3 style="margin:10px 0 6px;">2. تسجيل الزائر (Form)</h3>
-        <p class="muted" style="margin:0; font-size:14px;">
+        <h3 style="margin:10px 0 6px;" data-i18n="hub_c2_title">2. تسجيل الزائر (Form)</h3>
+        <p class="muted" style="margin:0; font-size:14px;" data-i18n="hub_c2_desc">
           نموذج سريع للموبايل يولّد للزائر رقماً فريداً (Unique ID) وبطاقة QR شخصية فورية.
         </p>
       </a>
 
       <a href="/station1" class="card" style="display:block;">
         <div style="font-size:32px;">📸</div>
-        <h3 style="margin:10px 0 6px;">3. المحطة 1: التصوير والطباعة</h3>
-        <p class="muted" style="margin:0; font-size:14px;">
+        <h3 style="margin:10px 0 6px;" data-i18n="hub_c3_title">3. المحطة 1: التصوير والطباعة</h3>
+        <p class="muted" style="margin:0; font-size:14px;" data-i18n="hub_c3_desc">
           مسح QR الزائر، التقاط أو سحب الصورة (Webcam / DSLR)، دمج الاسم والإطار، وطباعة فورية.
         </p>
       </a>
 
       <a href="/station2" class="card" style="display:block;">
         <div style="font-size:32px;">🎬</div>
-        <h3 style="margin:10px 0 6px;">4. المحطة 2: فيديو 10 ثواني</h3>
-        <p class="muted" style="margin:0; font-size:14px;">
+        <h3 style="margin:10px 0 6px;" data-i18n="hub_c4_title">4. المحطة 2: فيديو 10 ثواني</h3>
+        <p class="muted" style="margin:0; font-size:14px;" data-i18n="hub_c4_desc">
           مسح نفس الـ QR، تصوير فيديو 10 ثواني بعدّاد تلقائي (أو رفع ملف)، وربطه بنفس الرقم الفريد.
         </p>
       </a>
 
       <a href="/admin" class="card" style="display:block;">
         <div style="font-size:32px;">⚙️</div>
-        <h3 style="margin:10px 0 6px;">5. لوحة التحكم والإيميل التلقائي</h3>
-        <p class="muted" style="margin:0; font-size:14px;">
+        <h3 style="margin:10px 0 6px;" data-i18n="hub_c5_title">5. لوحة التحكم والإيميل التلقائي</h3>
+        <p class="muted" style="margin:0; font-size:14px;" data-i18n="hub_c5_desc">
           متابعة الزوار والملفات المرتبطة، حالة إرسال الإيميلات، إعدادات الهوية، وتصدير CSV.
         </p>
       </a>
 
       <div class="card">
         <div style="font-size:32px;">🌐</div>
-        <h3 style="margin:10px 0 6px;">روابط الشبكة المحلية (LAN)</h3>
-        <p class="muted" style="margin:0 0 10px; font-size:13px;">
+        <h3 style="margin:10px 0 6px;" data-i18n="hub_c6_title">روابط الشبكة المحلية (LAN)</h3>
+        <p class="muted" style="margin:0 0 10px; font-size:13px;" data-i18n="hub_c6_desc">
           افتح النظام من الأجهزة الأخرى على نفس شبكة الواي فاي:
         </p>
-        <div id="lan-list" style="font-size:13px; direction:ltr; text-align:left; color:#a5b4fc;">
+        <div id="lan-list" style="font-size:13px; direction:ltr; text-align:left; color:#a5b4fc;" data-i18n="loading">
           جاري التحميل...
         </div>
       </div>
     </div>
   </main>
 
+  <script src="/js/i18n.js"></script>
   <script src="/js/common.js"></script>
   <script>
     apiFetch('/api/settings').then((s) => {
       if (s.event_name) document.getElementById('hub-event-name').textContent = s.event_name;
       if (s.event_subtitle) document.getElementById('hub-event-subtitle').textContent = s.event_subtitle;
       const lanEl = document.getElementById('lan-list');
+      lanEl.removeAttribute('data-i18n');
       if (s.lan_urls && s.lan_urls.length) {
-        lanEl.innerHTML = s.lan_urls.map((u) => `<div>• ${u}</div>`).join('');
+        lanEl.innerHTML = s.lan_urls.map((u) => `<div>• ${escapeHtml(u)}</div>`).join('');
       } else {
         lanEl.textContent = window.location.origin;
       }
